@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Claude
+.claude/
+CLAUDE.md
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment / secrets — never commit
+.env
+*.env.local
+
+# Temporary pipeline files
+data/raw/
+!data/raw/.gitkeep
+
+# Local dev FTP server data (xlsx files, not code)
+dev/ftp_server/apollo/
+dev/ftp_server/avtera/
+dev/ftp_server/dekordom/
+dev/ftp_server/gumacentar/
+dev/ftp_server/pulse/
+dev/ftp_server/wurth/
+dev/ftp_server/alhana/
+dev/ftp_server/sterling/
+
+# Supplier configurations (real URLs, FTP paths, company names)
+configs/suppliers/hr/
+configs/suppliers/rs/
+configs/suppliers/ba/
+
+# Supplier business intelligence documents
+supplier_docs/
+
+# Runtime generated state
+data/pipeline_state.json
+
+# Log output
+logs/*.csv
+logs/*.log
+logs/ba/
+logs/hr/
+logs/rs/
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Distribution / build
+*.egg-info/
+dist/
+build/

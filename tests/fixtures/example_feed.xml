@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed>
+  <product>
+    <id>EX-001</id>
+    <naziv>Primjer Proizvod 1</naziv>
+    <opis>Kratki opis prvog proizvoda.</opis>
+    <brand>ExampleBrand</brand>
+    <kategorija>Elektronika > Laptopi</kategorija>
+    <cijena>
+      <neto>500.00</neto>
+      <preporucena>650.00</preporucena>
+    </cijena>
+    <slike>
+      <slika><url>https://cdn.example.com/img/ex001-1.jpg</url></slika>
+      <slika><url>https://cdn.example.com/img/ex001-2.jpg</url></slika>
+    </slike>
+    <magacini>
+      <magacin><naziv>Skladiste A</naziv><kolicina>10</kolicina></magacin>
+      <magacin><naziv>Skladiste B</naziv><kolicina>5</kolicina></magacin>
+    </magacini>
+    <teza>1.20</teza>
+    <ean>1234567890123</ean>
+  </product>
+  <product>
+    <id>EX-002</id>
+    <naziv>Primjer Proizvod 2</naziv>
+    <opis>Kratki opis drugog proizvoda.</opis>
+    <brand>ExampleBrand</brand>
+    <kategorija>Elektronika > Tableti</kategorija>
+    <cijena>
+      <neto>300.00</neto>
+      <preporucena>390.00</preporucena>
+    </cijena>
+    <slike>
+      <slika><url>https://cdn.example.com/img/ex002-1.jpg</url></slika>
+    </slike>
+    <magacini>
+      <magacin><naziv>Skladiste A</naziv><kolicina>0</kolicina></magacin>
+    </magacini>
+    <teza>0.85</teza>
+    <ean>1234567890124</ean>
+  </product>
+  <product>
+    <id>EX-003</id>
+    <naziv>  Proizvod s leadingspacom  </naziv>
+    <opis></opis>
+    <brand>OtherBrand</brand>
+    <kategorija>Bijela tehnika > Hladnjaci</kategorija>
+    <cijena>
+      <neto>1200,50</neto>
+      <preporucena>1560,65</preporucena>
+    </cijena>
+    <slike>
+      <slika><url>https://cdn.example.com/img/ex003-1.jpg</url></slika>
+      <slika><url>https://cdn.example.com/img/ex003-2.jpg</url></slika>
+      <slika><url>https://cdn.example.com/img/ex003-3.jpg</url></slika>
+    </slike>
+    <magacini>
+      <magacin><naziv>Skladiste A</naziv><kolicina>3</kolicina></magacin>
+      <magacin><naziv>Skladiste B</naziv><kolicina>7</kolicina></magacin>
+      <magacin><naziv>Skladiste C</naziv><kolicina>2</kolicina></magacin>
+    </magacini>
+    <teza>45.00</teza>
+    <ean>1234567890125</ean>
+  </product>
+</feed>

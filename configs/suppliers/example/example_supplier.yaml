@@ -1,0 +1,89 @@
+supplier: example_supplier
+display_name: "Example Supplier (demo)"
+country: hr
+auto_lock_new_products: false
+
+pipeline:
+  priority: 10
+  schedule: always
+
+source:
+  type: local_file
+  path: "tests/fixtures/example_feed.xml"
+  format: xml
+  product_tag: "product"
+
+# Nema ftp: sekcije — koristi se isključivo s --dry-run
+# Pokretanje: python main.py --supplier example_supplier --dry-run
+
+field_mapping:
+  sifra_original: "id"
+
+  naziv:
+    source: "naziv"
+    transforms:
+      - type: strip
+      - type: capitalize
+
+  opis: "opis"
+
+  specifikacija:
+    type: spec_builder
+    delimiter: "§"
+    items:
+      - label: "Brand"
+        source: "brand"
+      - label: "Težina"
+        source: "teza"
+        transforms:
+          - type: suffix
+            sfx: " kg"
+
+  nabavna_cijena:
+    source: "cijena.neto"
+    transforms:
+      - type: decimal_cleanup        # "1200,50" → "1200.50"
+      - type: price_margin
+        margin_pct: 5
+      - type: localize_decimal
+        decimals: 2
+
+  preporucena_cijena:
+    source: "cijena.preporucena"
+    transforms:
+      - type: decimal_cleanup
+      - type: add_vat
+        vat_pct: 25
+      - type: localize_decimal
+        decimals: 2
+
+  kolicina:
+    type: aggregate
+    source: "magacini.magacin[*].kolicina"
+    operation: sum
+    default: 0
+
+  slike: "slike.slika[*].url"
+
+  kategorija1:
+    type: split
+    source: "kategorija"
+    delimiter: " > "
+    index: 0
+
+  kategorija2:
+    type: split
+    source: "kategorija"
+    delimiter: " > "
+    index: 1
+
+  ean: "ean"
+
+  porez:
+    type: static
+    value: 25
+
+filters:
+  - field: nabavna_cijena
+    op: gt
+    value: 0

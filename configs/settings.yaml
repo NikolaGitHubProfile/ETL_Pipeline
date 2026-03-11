@@ -1,0 +1,23 @@
+pipeline:
+  max_parallel_suppliers: 3    # transform phase concurrency (CPU/memory bound)
+  max_fetch_parallel: 10       # fetch phase concurrency (I/O bound, used by --two-phase)
+  max_ftp_connections: 2
+
+logging:
+  level: INFO
+  format: json
+  file: logs/pipeline.log
+  backup_count: 30
+
+validation:
+  max_invalid_pct: 10
+
+alerts:
+  enabled: true               # set to true and configure SMTP to enable developer alerts
+  smtp_host_env: SMTP_HOST     # env var name for SMTP hostname
+  smtp_port: 587
+  smtp_user_env: SMTP_USER
+  smtp_pass_env: SMTP_PASS
+  from_addr: test@alert.com
+  developer_emails: [nikola.roginic@hotmail.com]  # Dodati email developera ovdje ili konfigurirati u .env
+  suppress_repeat_hours: 6     # same (supplier, error_type) won't re-alert within N hours
